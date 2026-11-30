@@ -206,33 +206,7 @@ public class UserService {
     @Transactional
     public String generateResetToken(String email) {
 
-        String accountType;
-
-        // Check ADMIN account
-
-        if (repo.findByEmail(email).isPresent()) {
-            
-            accountType = "ADMIN";
-
-        }
-
-        // Check STAFF account
-
-        else if (userManagementRepository
-                .findByEmail(email).isPresent()) {
-
-            accountType = "STAFF";
-
-        }
-
-        else {
-
-            throw new RuntimeException(
-                "Unable to process password reset request."
-            );
-        }
-
-
+        
         // Invalidate previous unused tokens
 
         List<PasswordResetToken> oldTokens =

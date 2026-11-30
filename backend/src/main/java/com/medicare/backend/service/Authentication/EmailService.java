@@ -56,7 +56,7 @@ public class EmailService {
     public String createResetLink(String token) {
 
         return frontendUrl
-                + "/change-password?token="
+                + "/reset-password/confirm?token="
                 + token;
     }
 
