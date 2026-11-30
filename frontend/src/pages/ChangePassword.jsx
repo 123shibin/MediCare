@@ -1,7 +1,8 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/auth.css";
-import { useChangePassword } from "../hooks/authApi"; 
+import { useChangePassword } from "../hooks/authApi";
 
 export default function ChangePassword() {
   const navigate = useNavigate();
@@ -12,8 +13,9 @@ export default function ChangePassword() {
     confirmPassword: "",
   });
 
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const loading = changePasswordMutation.isPending;
 
   const handleInputChange = (e) => {
     setFormData({
@@ -26,8 +28,15 @@ export default function ChangePassword() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     if (formData.newPassword !== formData.confirmPassword) {
-      return alert("Passwords do not match ❌");
+      setError("Passwords do not match.");
+      return;
+    }
+
+    if (formData.newPassword.length < 8) {
+      setError("Password must contain at least 8 characters.");
+      return;
     }
 
     changePasswordMutation.mutate(
@@ -36,25 +45,23 @@ export default function ChangePassword() {
       },
       {
         onSuccess: () => {
-          alert("Password changed successfully ✅");
+          alert("Password changed successfully!");
           navigate("/login");
         },
+
         onError: (error) => {
-          
           setError(
             error.response?.data?.message ||
             "Failed to change password. Please try again."
           );
-        }
+        },
       }
     );
-
   };
 
   return (
     <div className="auth-container">
 
-      {/* LEFT CONTENT */}
       <div className="auth-image-content">
         <h2 className="auth-image-title">
           Secure Your Account
@@ -66,7 +73,6 @@ export default function ChangePassword() {
         </p>
       </div>
 
-      {/* RIGHT FORM */}
       <div className="auth-form-section">
         <div className="auth-form-wrapper">
 
@@ -78,12 +84,8 @@ export default function ChangePassword() {
             Your temporary password must be replaced with a new password.
           </p>
 
-          <form
-            onSubmit={handleSubmit}
-            className="auth-form"
-          >
+          <form onSubmit={handleSubmit} className="auth-form">
 
-            {/* NEW PASSWORD */}
             <div className="form-group">
               <label className="form-label">
                 New Password
@@ -100,7 +102,6 @@ export default function ChangePassword() {
               />
             </div>
 
-            {/* CONFIRM PASSWORD */}
             <div className="form-group">
               <label className="form-label">
                 Confirm New Password
@@ -117,20 +118,18 @@ export default function ChangePassword() {
               />
             </div>
 
-            {/* ERROR */}
             {error && (
               <p className="auth-error">
                 {error}
               </p>
             )}
 
-            {/* BUTTON */}
             <button
               type="submit"
               className="submit-button"
               disabled={loading}
             >
-              {loading? "Changing Password...": "Change Password"}
+              {loading ? "Changing Password..." : "Change Password"}
             </button>
 
           </form>
