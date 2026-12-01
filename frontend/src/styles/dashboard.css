@@ -3,6 +3,7 @@
   display: flex;
   min-height: 100vh;
   background: #f8fafc;
+  font-family: 'Source Sans 3', sans-serif;
 }
 
 /* Sidebar */
@@ -161,6 +162,24 @@
   flex-wrap: wrap;
 }
 
+.page-header-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.eyebrow {
+  margin-bottom: 0.35rem;
+  color: #0c675b;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 .page-title {
   font-size: 1.875rem;
   font-weight: 700;
@@ -308,7 +327,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.625rem 1.25rem;
-  background: #3b82f6;
+  background: #0c675b;
   color: white;
   border: none;
   border-radius: 0.5rem;
@@ -319,7 +338,19 @@
 }
 
 .btn-primary:hover {
-  background: #2563eb;
+  background: #084f47;
+}
+
+.add-patient-button {
+  min-height: 100%;
+  padding-inline: 1.15rem;
+  border-radius: 0.5rem;
+  white-space: nowrap;
+}
+
+.button-end-icon {
+  margin-left: 0.2rem;
+  opacity: 0.65;
 }
 
 .btn-secondary {
@@ -586,5 +617,408 @@
 
   .action-buttons {
     flex-wrap: wrap;
+  }
+
+  .page-header-actions,
+  .stats-row {
+    width: 100%;
+  }
+
+  .add-patient-button {
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* Patient intake */
+.add-patient-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  color: #172321;
+}
+
+.patient-form-topbar,
+.add-patient-hero,
+.form-submit-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.back-button,
+.add-row-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 0;
+  background: transparent;
+  color: #31534e;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.back-button {
+  padding: 0.4rem 0;
+}
+
+.record-status,
+.section-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #60706d;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2f8f65;
+  box-shadow: 0 0 0 4px #e0f1e8;
+}
+
+.add-patient-hero {
+  padding: 0.5rem 0 0.75rem;
+}
+
+.add-patient-hero .page-title {
+  font-size: 2.25rem;
+  letter-spacing: -0.035em;
+}
+
+.intake-mark {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 1px solid #c7d8d4;
+  border-radius: 50%;
+  color: #0c675b;
+  background: #edf5f3;
+}
+
+.patient-intake-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.patient-form-section {
+  overflow: hidden;
+  border: 1px solid #d9e1df;
+  border-radius: 0.625rem;
+  background: #ffffff;
+}
+
+.form-section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid #e5ebe9;
+  background: #fbfcfc;
+}
+
+.section-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.section-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #cae0db;
+  border-radius: 0.4rem;
+  color: #0c675b;
+  background: #eaf4f1;
+}
+
+.section-number {
+  margin-bottom: 0.15rem;
+  color: #77908b;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+}
+
+.form-section-header h2 {
+  margin: 0;
+  color: #172321;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.form-section-header p {
+  margin: 0.2rem 0 0;
+  color: #6a7876;
+  font-size: 0.82rem;
+}
+
+.section-chip {
+  padding: 0.35rem 0.55rem;
+  border: 1px solid #d3e1de;
+  border-radius: 999px;
+  background: #f4f8f7;
+  white-space: nowrap;
+}
+
+.add-row-button {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #c5d8d4;
+  border-radius: 0.4rem;
+  color: #0c675b;
+  background: #ffffff;
+  white-space: nowrap;
+}
+
+.form-section-body {
+  padding: 1.25rem;
+}
+
+.clinical-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.clinical-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.clinical-field > span,
+.vital-entry > span {
+  color: #41504e;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.clinical-field b {
+  color: #b63b3b;
+}
+
+.clinical-field input,
+.clinical-field select,
+.clinical-field textarea,
+.vital-entry input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #cfd9d7;
+  border-radius: 0.4rem;
+  outline: none;
+  background: #ffffff;
+  color: #172321;
+  font-family: inherit;
+  font-size: 0.875rem;
+}
+
+.clinical-field input,
+.clinical-field select {
+  padding: 0.55rem 0.7rem;
+}
+
+.clinical-field textarea {
+  min-height: 76px;
+  padding: 0.65rem 0.7rem;
+  resize: vertical;
+}
+
+.clinical-field input:focus,
+.clinical-field select:focus,
+.clinical-field textarea:focus,
+.vital-entry input:focus {
+  border-color: #2d8175;
+  box-shadow: 0 0 0 3px rgba(45, 129, 117, 0.12);
+}
+
+.field-span-2 {
+  grid-column: span 2;
+}
+
+.vitals-entry-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.vital-entry {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  border: 1px solid #dbe4e2;
+  border-radius: 0.5rem;
+  background: #f8faf9;
+}
+
+.vital-entry > div {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.vital-entry input {
+  min-width: 0;
+  padding: 0.45rem 0.5rem;
+  font-family: 'DM Mono', monospace;
+}
+
+.vital-entry strong {
+  color: #74827f;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+.repeatable-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.repeatable-row {
+  position: relative;
+  display: grid;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1rem 2.8rem 1rem 3.2rem;
+  border: 1px solid #dfe6e4;
+  border-radius: 0.5rem;
+  background: #fbfcfc;
+}
+
+.report-row {
+  grid-template-columns: 1.3fr 1fr 0.8fr 1fr;
+}
+
+.report-notes {
+  grid-column: 1 / -1;
+}
+
+.lab-row {
+  grid-template-columns: 1.3fr repeat(5, minmax(0, 0.8fr));
+}
+
+.row-index {
+  position: absolute;
+  top: 1.15rem;
+  left: 1rem;
+  color: #8a9996;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+}
+
+.remove-row-button {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 0.35rem;
+  color: #a33e3e;
+  background: #fbeeee;
+  cursor: pointer;
+}
+
+.form-submit-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  padding: 1rem 1.15rem;
+  border: 1px solid #ccd9d6;
+  border-radius: 0.625rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 -8px 30px rgba(31, 55, 51, 0.07);
+}
+
+.submit-note {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #657572;
+  font-size: 0.78rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.save-patient-button {
+  min-width: 185px;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .clinical-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vitals-entry-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .report-row,
+  .lab-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .add-patient-hero .page-title {
+    font-size: 1.75rem;
+  }
+
+  .intake-mark,
+  .record-status {
+    display: none;
+  }
+
+  .form-section-header,
+  .form-submit-bar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .clinical-form-grid,
+  .vitals-entry-grid,
+  .report-row,
+  .lab-row {
+    grid-template-columns: 1fr;
+  }
+
+  .field-span-2,
+  .report-notes {
+    grid-column: auto;
+  }
+
+  .repeatable-row {
+    padding-left: 2.6rem;
+  }
+
+  .form-actions {
+    width: 100%;
+  }
+
+  .form-actions button {
+    flex: 1;
   }
 }

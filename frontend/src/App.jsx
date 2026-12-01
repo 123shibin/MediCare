@@ -6,6 +6,8 @@ import ChangePassword from "./pages/ChangePassword.jsx";
 import StaffDashboard from "./pages/StaffDashboard.jsx";
 import PassResetEmail from "./pages/PassResetEmail.jsx";
 import ResetPassword from "./pages/ResetPassword.jsx";
+import AddPatient from "./pages/AddPatientPage.jsx";
+import PatientsManagement from "./pages/dashboard/PatientsManagement.jsx";
 
 function App() {
   return (
@@ -17,8 +19,7 @@ function App() {
         <Route path="/reset-password/confirm" element={<ResetPassword />} />
         
         {/* Add more routes here */}
-        <Route
-        path="/dashboard"
+      <Route path="/dashboard"
         element={
           <ProtectedRoute>
             <Dashboard />
@@ -30,6 +31,22 @@ function App() {
         element={
           <ProtectedRoute>
             <StaffDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/patients/new"
+        element={
+          <ProtectedRoute>
+            <AddPatient />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/patients"
+        element={
+          <ProtectedRoute>
+            <PatientsManagement />
           </ProtectedRoute>
         }
       />

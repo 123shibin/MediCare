@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Search, Eye, UserCheck, AlertCircle } from 'lucide-react';
+import { useNavigate } from 'react-router';
+import { Search, Eye, Plus, UserRoundPlus } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/table';
 import { Badge } from '../../components/badge';
 import {
@@ -11,9 +12,45 @@ import {
 } from '../../components/dialog';
 
 export default function PatientsManagement() {
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
+
+  const savedPatients = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('medicarePatients') || '[]');
+    } catch {
+      return [];
+    }
+  })();
+
+  const calculateAge = (dateOfBirth) => {
+    if (!dateOfBirth) return '—';
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthDifference = today.getMonth() - birthDate.getMonth();
+    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) age -= 1;
+    return age;
+  };
+
+  const newlyAddedPatients = savedPatients.map((patient) => ({
+    id: patient.id,
+    name: `${patient.firstName} ${patient.lastName}`.trim(),
+    age: calculateAge(patient.dateOfBirth),
+    diagnosis: patient.primaryDiagnosis,
+    caregiver: patient.caregiver,
+    supervisor: patient.supervisor,
+    admissionDate: patient.admissionDate,
+    status: 'New',
+    lastVitals: {
+      bloodPressure: patient.bloodPressure ? `${patient.bloodPressure} mmHg` : 'Not recorded',
+      heartRate: patient.heartRate ? `${patient.heartRate} bpm` : 'Not recorded',
+      temperature: patient.temperature ? `${patient.temperature}°F` : 'Not recorded',
+      oxygen: patient.oxygen ? `${patient.oxygen}%` : 'Not recorded',
+    },
+  }));
 
   const patients = [
     {
@@ -125,22 +162,30 @@ export default function PatientsManagement() {
     <div className="page-container">
       <div className="page-header">
         <div>
+          <div className="eyebrow">Clinical directory</div>
           <h1 className="page-title">Patients Overview</h1>
           <p className="page-description">View and monitor all patients in the system</p>
         </div>
-        <div className="stats-row">
-          <div className="stat-card">
-            <div className="stat-value">{patients.length}</div>
-            <div className="stat-label">Total Patients</div>
+        <div className="page-header-actions">
+          <div className="stats-row">
+            <div className="stat-card">
+              <div className="stat-value">{patients.length}</div>
+              <div className="stat-label">Total Patients</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">{patients.filter(p => p.status === 'Stable').length}</div>
+              <div className="stat-label">Stable</div>
+            </div>
+            <div className="stat-card critical">
+              <div className="stat-value">{patients.filter(p => p.status === 'Critical').length}</div>
+              <div className="stat-label">Critical</div>
+            </div>
           </div>
-          <div className="stat-card">
-            <div className="stat-value">{patients.filter(p => p.status === 'Stable').length}</div>
-            <div className="stat-label">Stable</div>
-          </div>
-          <div className="stat-card critical">
-            <div className="stat-value">{patients.filter(p => p.status === 'Critical').length}</div>
-            <div className="stat-label">Critical</div>
-          </div>
+          <button className="btn-primary add-patient-button" onClick={() => navigate('/patients/new')} type="button">
+            <UserRoundPlus size={18} />
+            Add patient
+            <Plus size={14} className="button-end-icon" />
+          </button>
         </div>
       </div>
 
@@ -165,7 +210,7 @@ export default function PatientsManagement() {
               <TableHead>Caregiver</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Admission Date</TableHead>
-              <TableHead className="text-right">Actions</TableHead>
+              <TableHead className="text-center">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -181,13 +226,15 @@ export default function PatientsManagement() {
                   </Badge>
                 </TableCell>
                 <TableCell>{patient.admissionDate}</TableCell>
-                <TableCell className="text-right">
-                  <button
-                    className="btn-icon"
-                    onClick={() => handleViewPatient(patient)}
-                  >
-                    <Eye size={16} />
-                  </button>
+                <TableCell>
+                  <div className="flex justify-center">
+                    <button
+                      className="btn-icon"
+                      onClick={() => handleViewPatient(patient)}
+                    >
+                      <Eye size={16} />
+                    </button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
