@@ -77,13 +77,13 @@ export default function AddPatientPage() {
     const existingPatients = JSON.parse(localStorage.getItem('medicarePatients') || '[]');
     localStorage.setItem('medicarePatients', JSON.stringify([...existingPatients, patient]));
     setSaved(true);
-    window.setTimeout(() => navigate('/?section=patients'), 700);
+    window.setTimeout(() => navigate('/staff-dashboard'), 700);
   };
 
   return (
     <div className="page-container add-patient-page">
       <div className="patient-form-topbar">
-        <button className="back-button" onClick={() => navigate('/patients')} type="button">
+        <button className="back-button" onClick={() => navigate('/staff-dashboard')} type="button">
           <ArrowLeft size={17} />
           Patients
         </button>
