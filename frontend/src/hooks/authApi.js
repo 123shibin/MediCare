@@ -28,8 +28,13 @@ export const useLogin = () => {
     },
 
     onSuccess: (data) => {
-      dispatch(loginSuccess(data.accessToken));
-    },
+    dispatch(
+      loginSuccess({
+        token: data.accessToken,
+        role: data.role,
+      })
+    );
+  },
 
     onError: (error) => {
       alert(`Login failed: ${error.message || error}`);

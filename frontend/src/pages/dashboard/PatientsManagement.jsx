@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import { Search, Eye, Plus, UserRoundPlus } from 'lucide-react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/table';
 import { Badge } from '../../components/badge';
+import { useSelector } from 'react-redux';
 import {
   Dialog,
   DialogContent,
@@ -24,6 +25,10 @@ export default function PatientsManagement() {
       return [];
     }
   })();
+  
+  const isStaff = useSelector((state) => state.auth.role === 'Caregiver');
+
+
 
   const calculateAge = (dateOfBirth) => {
     if (!dateOfBirth) return '—';
@@ -181,11 +186,17 @@ export default function PatientsManagement() {
               <div className="stat-label">Critical</div>
             </div>
           </div>
-          <button className="btn-primary add-patient-button" onClick={() => navigate('/patients/new')} type="button">
+                  {isStaff && (
+          <button
+            className="btn-primary add-patient-button"
+            onClick={() => navigate('/patients/new')}
+            type="button"
+          >
             <UserRoundPlus size={18} />
             Add patient
             <Plus size={14} className="button-end-icon" />
           </button>
+        )}
         </div>
       </div>
 
