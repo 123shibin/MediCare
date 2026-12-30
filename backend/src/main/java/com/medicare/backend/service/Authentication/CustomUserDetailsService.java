@@ -28,8 +28,6 @@ public class CustomUserDetailsService implements UserDetailsService {
 public UserDetails loadUserByUsername(String email)
         throws UsernameNotFoundException {
 
-    System.out.println("loadUserByUsername: " + email);
-
     // 1. Check ADMIN table
     Optional<User> admin =
             userRepository.findByEmail(email);
