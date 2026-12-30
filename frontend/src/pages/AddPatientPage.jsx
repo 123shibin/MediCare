@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import '../styles/dashboard.css'
 import { useNavigate } from 'react-router';
+import { useAddPatient } from '../hooks/PatientApi';
 import {
   Activity,
   ArrowLeft,
@@ -50,6 +51,8 @@ export default function AddPatientPage() {
   const [labs, setLabs] = useState([{ ...emptyLab }]);
   const [saved, setSaved] = useState(false);
 
+  const addPatientMutation = useAddPatient();
+
   const updateField = (event) => {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
@@ -65,20 +68,53 @@ export default function AddPatientPage() {
     setter((items) => items.filter((_, itemIndex) => itemIndex !== index));
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const patient = {
-      ...form,
-      id: Date.now(),
-      reports,
-      labs,
-      createdAt: new Date().toISOString(),
-    };
-    const existingPatients = JSON.parse(localStorage.getItem('medicarePatients') || '[]');
-    localStorage.setItem('medicarePatients', JSON.stringify([...existingPatients, patient]));
-    setSaved(true);
-    window.setTimeout(() => navigate('/staff-dashboard'), 700);
+
+const handleSubmit = (event) => {
+
+  event.preventDefault();
+
+  const patient = {
+
+    ...form,
+
+    // Reports
+    reports: reports
+      .filter(report =>
+        report.title.trim() || report.notes.trim()
+      )
+      .map(report => ({
+        ...report,
+        date: report.date || null
+      })),
+
+    // Lab results
+    labs: labs
+      .filter(lab =>
+        lab.test.trim() || lab.result.trim()
+      )
+      .map(lab => ({
+        ...lab,
+        date: lab.date || null
+      }))
+
   };
+
+  addPatientMutation.mutate(patient, {
+
+    onSuccess: () => {
+
+      setSaved(true);
+
+      setTimeout(() => {
+        navigate("/staff-dashboard");
+      }, 700);
+
+    }
+
+  });
+
+};
+
 
   return (
     <div className="page-container add-patient-page">
@@ -256,10 +292,20 @@ export default function AddPatientPage() {
           </div>
           <div className="form-actions">
             <button className="btn-secondary" type="button" onClick={() => navigate('/?section=patients')}>Cancel</button>
-            <button className="btn-primary save-patient-button" type="submit">
-              {saved ? <Check size={17} /> : <ClipboardPlus size={17} />}
-              {saved ? 'Patient saved' : 'Create patient record'}
-            </button>
+            
+          <button
+            className="btn-primary save-patient-button"
+            type="submit"
+            disabled={addPatientMutation.isPending}
+          >
+            {addPatientMutation.isPending
+              ? "Saving patient..."
+              : saved
+                ? "Patient saved"
+                : "Create patient record"
+            }
+          </button>
+
           </div>
         </div>
       </form>
