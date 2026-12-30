@@ -293,18 +293,24 @@ const handleSubmit = (event) => {
           <div className="form-actions">
             <button className="btn-secondary" type="button" onClick={() => navigate('/?section=patients')}>Cancel</button>
             
-          <button
-            className="btn-primary save-patient-button"
-            type="submit"
-            disabled={addPatientMutation.isPending}
-          >
-            {addPatientMutation.isPending
-              ? "Saving patient..."
-              : saved
-                ? "Patient saved"
-                : "Create patient record"
-            }
-          </button>
+            <button
+              className="btn-primary save-patient-button"
+              type="submit"
+              disabled={addPatientMutation.isPending}
+            >
+              {addPatientMutation.isPending
+                ? "Saving patient..."
+                : saved
+                  ? "Patient saved"
+                  : "Create patient record"}
+            </button>
+
+            {addPatientMutation.isError && (
+              <p className="error-message">
+                {addPatientMutation.error.response?.data?.message ||
+                  "Failed to save patient. Please try again."}
+              </p>
+            )}
 
           </div>
         </div>
