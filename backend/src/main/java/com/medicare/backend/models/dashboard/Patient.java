@@ -9,6 +9,8 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.List;
 
 @Entity
@@ -66,19 +68,19 @@ public class Patient {
 
     // Patient reports
     @OneToMany(
-        mappedBy = "patient",
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
+    mappedBy = "patient",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
     )
     private List<PatientReport> reports = new ArrayList<>();
 
     // Patient lab results
     @OneToMany(
-        mappedBy = "patient",
-        cascade = CascadeType.ALL,
-        orphanRemoval = true
+    mappedBy = "patient",
+    cascade = CascadeType.ALL,
+    orphanRemoval = true
     )
-    private List<PatientLabResult> labs = new ArrayList<>();
+    private Set<PatientLabResult> labs = new HashSet<>();
 
     @PrePersist
     public void onCreate() {
